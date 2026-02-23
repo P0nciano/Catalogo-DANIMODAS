@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Produto {
+  id        String   @id @default(uuid())
+  nome      String
+  descricao String
+  preco     Float
+  categoria String
+  imagemUrl String
+  createdAt DateTime @default(now())
+
+  variacoes Variacao[]
+}
+
+model Variacao {
+  id        String @id @default(uuid())
+  tamanho   String
+  cor       String
+  estoque   Int
+  produtoId String
+  produto   Produto @relation(fields: [produtoId], references: [id], onDelete: Cascade)
+}
